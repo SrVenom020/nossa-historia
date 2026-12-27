@@ -1,0 +1,2697 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="wine" data-nav-mode="buttons">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+  <title>Gustavo &amp; Renato — Nossa História</title>
+  <meta name="theme-color" content="#14070d" />
+
+  <!-- Google Fonts carregadas sem bloquear a interface, com fallbacks elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==================== ÁREA SEGURA & BARRA DE 3 BOTÕES ANDROID ==================== */
+    :root {
+      --sys-safe-top: env(safe-area-inset-top, 0px);
+      --sys-safe-bottom: env(safe-area-inset-bottom, 0px);
+      --btn-nav-offset: 56px;
+      --effective-safe-bottom: max(var(--sys-safe-bottom), var(--btn-nav-offset));
+      --bottom-nav-core: 64px;
+    }
+
+    html[data-nav-mode="buttons"] { --btn-nav-offset: 56px; }
+    html[data-nav-mode="buttons-extra"] { --btn-nav-offset: 76px; }
+    html[data-nav-mode="gestures"] { --btn-nav-offset: 16px; }
+
+    /* ==================== TEMAS ==================== */
+    :root,
+    html[data-theme="wine"] {
+      --bg-1: #14070d;
+      --bg-2: #240c18;
+      --bg-3: #160812;
+      --card: rgba(36, 12, 24, 0.66);
+      --card-strong: rgba(20, 7, 13, 0.96);
+      --nav-bg: rgba(18, 6, 12, 0.96);
+      --border: rgba(232, 180, 184, 0.22);
+      --border-strong: rgba(232, 180, 184, 0.46);
+      --accent: #e8b4b8;
+      --accent-2: #f5d8db;
+      --accent-deep: #c44b6d;
+      --glow: rgba(232, 180, 184, 0.28);
+      --text: #fdf4f5;
+      --muted: #dab9bd;
+      --dim: #ad8990;
+      --star-rgb: 245, 216, 219;
+      --rad-1: rgba(196, 75, 109, 0.24);
+      --rad-2: rgba(232, 180, 184, 0.14);
+      --ok: #82e0b4;
+      --warn: #f5c97a;
+      --danger: #f58c96;
+    }
+
+    html[data-theme="midnight"] {
+      --bg-1: #070f20;
+      --bg-2: #10203e;
+      --bg-3: #091328;
+      --card: rgba(16, 32, 62, 0.66);
+      --card-strong: rgba(8, 17, 36, 0.96);
+      --nav-bg: rgba(7, 15, 32, 0.96);
+      --border: rgba(186, 208, 240, 0.22);
+      --border-strong: rgba(186, 208, 240, 0.46);
+      --accent: #b8cef0;
+      --accent-2: #e2eeff;
+      --accent-deep: #5e86c9;
+      --glow: rgba(184, 206, 240, 0.26);
+      --text: #f3f7ff;
+      --muted: #b8cae6;
+      --dim: #869bbb;
+      --star-rgb: 214, 230, 255;
+      --rad-1: rgba(58, 104, 186, 0.24);
+      --rad-2: rgba(184, 206, 240, 0.14);
+      --ok: #82e0b4;
+      --warn: #f5c97a;
+      --danger: #f58c96;
+    }
+
+    html[data-theme="sunset"] {
+      --bg-1: #1a0d1c;
+      --bg-2: #31152c;
+      --bg-3: #22101f;
+      --card: rgba(49, 21, 44, 0.66);
+      --card-strong: rgba(24, 11, 24, 0.96);
+      --nav-bg: rgba(22, 10, 22, 0.96);
+      --border: rgba(245, 198, 182, 0.24);
+      --border-strong: rgba(245, 198, 182, 0.48);
+      --accent: #f3c2b0;
+      --accent-2: #fce0d4;
+      --accent-deep: #d46c7c;
+      --glow: rgba(243, 194, 176, 0.28);
+      --text: #fff7f4;
+      --muted: #e3c3bc;
+      --dim: #b5928d;
+      --star-rgb: 252, 224, 212;
+      --rad-1: rgba(212, 108, 124, 0.24);
+      --rad-2: rgba(243, 194, 176, 0.16);
+      --ok: #82e0b4;
+      --warn: #f5c97a;
+      --danger: #f58c96;
+    }
+
+    /* ==================== BASE ==================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background-color: var(--bg-1);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      scroll-padding-bottom: calc(var(--bottom-nav-core) + var(--effective-safe-bottom) + 32px);
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 14% 10%, var(--rad-1), transparent 46%),
+        radial-gradient(circle at 88% 22%, var(--rad-2), transparent 42%),
+        linear-gradient(168deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      background-attachment: fixed;
+    }
+
+    .serif { font-family: 'Playfair Display', Georgia, 'Times New Roman', serif; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    button, label[role="button"], .chip, .nav-btn, .key-btn { touch-action: manipulation; }
+    .hidden { display: none !important; }
+
+    /* Z-INDEX: 0 stars | 10 app | 30 nav | 40 next-meeting | 50 modal | 60 lightbox | 70 lock | 90 toast */
+    #stars-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #app-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: max(var(--sys-safe-top), 10px) 15px calc(var(--bottom-nav-core) + var(--effective-safe-bottom) + 28px);
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 540px) {
+      #app-shell {
+        margin: 14px auto;
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        background: rgba(0, 0, 0, 0.14);
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    /* ==================== GLASS & UTILITÁRIOS ==================== */
+    .glass {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    .glass-strong {
+      background: var(--card-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+    }
+
+    .kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .row { display: flex; align-items: center; }
+    .between { display: flex; align-items: center; justify-content: space-between; }
+    .col { display: flex; flex-direction: column; }
+    .wrap { flex-wrap: wrap; }
+    .gap-1 { gap: 4px; }
+    .gap-2 { gap: 8px; }
+    .gap-3 { gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .mt-1 { margin-top: 4px; }
+    .mt-2 { margin-top: 8px; }
+    .mt-3 { margin-top: 12px; }
+    .mt-4 { margin-top: 16px; }
+    .mb-1 { margin-bottom: 4px; }
+    .mb-2 { margin-bottom: 8px; }
+    .mb-3 { margin-bottom: 12px; }
+    .mb-4 { margin-bottom: 16px; }
+    .text-center { text-align: center; }
+
+    /* Botões com alvo mínimo de 44px para toque confortável */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #1c0811;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px var(--glow);
+      transition: transform 0.14s ease, filter 0.14s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.05); }
+    .btn-primary:active { transform: scale(0.96); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.12); border-color: var(--border-strong); }
+    .btn-ghost:active { transform: scale(0.96); }
+    .btn-ghost.active-opt {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #1c0811;
+      border-color: transparent;
+      font-weight: 700;
+      box-shadow: 0 6px 18px var(--glow);
+    }
+
+    .btn-danger {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 140, 150, 0.38);
+      background: rgba(245, 140, 150, 0.14);
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .btn-danger:active { transform: scale(0.96); }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .icon-btn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.14); }
+
+    /* Inputs */
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+    .field-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .field-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+    textarea.field-input { resize: vertical; min-height: 92px; line-height: 1.5; }
+
+    /* ==================== CABEÇALHO & MONOGRAMA ==================== */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding-top: 2px;
+    }
+
+    .monogram {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(0, 0, 0, 0.25));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-2);
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px var(--glow);
+    }
+
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .sync-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--dim); }
+    .sync-badge.live { border-color: rgba(130, 224, 180, 0.45); color: var(--ok); }
+    .sync-badge.live .sync-dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .sync-badge.syncing { border-color: rgba(245, 201, 122, 0.45); color: var(--warn); }
+    .sync-badge.syncing .sync-dot { background: var(--warn); }
+
+    /* ==================== ABAS & BARRA INFERIOR (SÓLIDA ATRÁS DOS 3 BOTÕES) ==================== */
+    .tab-panel { display: none; animation: fadeInUp 0.24s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.42);
+      padding-top: 8px;
+      padding-bottom: var(--effective-safe-bottom);
+      padding-left: 8px;
+      padding-right: 8px;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .nav-btn {
+      min-height: 50px;
+      border: none;
+      background: transparent;
+      color: var(--dim);
+      padding: 6px 2px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      position: relative;
+      transition: all 0.16s ease;
+    }
+    .nav-btn svg { width: 20px; height: 20px; }
+    .nav-btn.active {
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+    }
+    .nav-btn.active svg { color: var(--accent); }
+    .nav-dot {
+      position: absolute;
+      top: 6px;
+      right: 16px;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-deep);
+      box-shadow: 0 0 8px var(--accent-deep);
+    }
+
+    /* ==================== INÍCIO ==================== */
+    .time-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 4px;
+      text-align: center;
+    }
+    .time-val {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+    .time-lbl {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dim);
+      margin-top: 3px;
+    }
+
+    .presence-card {
+      padding: 12px 9px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.24);
+      text-align: center;
+    }
+    .presence-card.is-me {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      min-height: 44px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.14s ease;
+    }
+    .chip.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #1c0811;
+      border-color: transparent;
+      font-weight: 700;
+    }
+    .chip:active { transform: scale(0.95); }
+
+    .note-item {
+      padding: 11px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.24);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .note-item.is-me {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nm-home-card { cursor: pointer; transition: border-color 0.18s ease; }
+    .nm-home-card:hover { border-color: var(--border-strong); }
+
+    /* ==================== HISTÓRIA ==================== */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--accent), var(--accent-deep), transparent);
+      opacity: 0.72;
+    }
+    .tl-item { position: relative; }
+    .tl-dot {
+      position: absolute;
+      left: -23px;
+      top: 20px;
+      width: 13px;
+      height: 13px;
+      border-radius: 999px;
+      background: var(--bg-1);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    /* ==================== GALERIA ==================== */
+    .polaroid {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 8px 11px;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.34);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .polaroid:hover { border-color: var(--border-strong); }
+    .polaroid-frame {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(0, 0, 0, 0.32);
+      margin-bottom: 7px;
+    }
+    .polaroid-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ==================== CARTAS & VALES ==================== */
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .seg-btn {
+      min-height: 44px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #1c0811;
+      font-weight: 700;
+    }
+
+    .envelope { padding: 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .seal {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      background: radial-gradient(circle at 30% 28%, var(--accent-2), var(--accent-deep));
+      color: #1c0811;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .new-pill {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--accent-deep);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .voucher { padding: 14px; border-style: dashed; border-color: var(--border-strong); }
+    .voucher.redeemed { border-style: solid; border-color: rgba(130, 224, 180, 0.38); opacity: 0.9; }
+    .stamp {
+      padding: 2px 8px;
+      border-radius: 8px;
+      border: 1.5px solid var(--ok);
+      color: var(--ok);
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .letter-paper {
+      padding: 18px;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at top right, var(--rad-2), transparent 56%), rgba(0, 0, 0, 0.28);
+    }
+
+    /* ==================== TEMA CARDS ==================== */
+    .theme-card {
+      min-height: 58px;
+      padding: 11px 10px;
+      border-radius: 15px;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+    }
+    .theme-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--glow);
+    }
+
+    details.adv-box > summary {
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-2);
+      list-style: none;
+    }
+
+    /* ==================== PÁGINA CHEIA: PRÓXIMO ENCONTRO (z:40) ==================== */
+    #next-meeting-page {
+      position: fixed;
+      inset: 0;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 15% 10%, var(--rad-1), transparent 45%),
+        radial-gradient(circle at 86% 24%, var(--rad-2), transparent 42%),
+        linear-gradient(168deg, var(--bg-1) 0%, var(--bg-2) 52%, var(--bg-3) 100%);
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #next-meeting-page.open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .nm-topbar {
+      flex-shrink: 0;
+      padding: max(var(--sys-safe-top), 10px) 15px 10px;
+      background: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .nm-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px 15px 24px;
+    }
+    .nm-body {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .nm-footer {
+      flex-shrink: 0;
+      padding: 12px 15px calc(var(--effective-safe-bottom) + 14px);
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.45);
+    }
+    .nm-footer-inner {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    /* ==================== MODAIS (z:50) ==================== */
+    #modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(8, 3, 6, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: max(var(--sys-safe-top), 16px) 14px calc(var(--effective-safe-bottom) + 16px);
+    }
+    #modal-backdrop.open { display: flex; }
+    #modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: calc(100dvh - max(var(--sys-safe-top), 16px) - var(--effective-safe-bottom) - 32px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 18px 18px 20px;
+    }
+
+    /* ==================== LIGHTBOX DA GALERIA (z:60) ==================== */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      background: rgba(6, 3, 5, 0.96);
+    }
+    #lightbox.open { display: flex; }
+    .lb-topbar {
+      flex-shrink: 0;
+      padding: max(var(--sys-safe-top), 10px) 14px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--nav-bg);
+    }
+    .lb-stage {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 54vh;
+      border-radius: 14px;
+      object-fit: contain;
+      background: #000;
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65);
+    }
+    .lb-footer {
+      flex-shrink: 0;
+      padding: 12px 14px calc(var(--effective-safe-bottom) + 14px);
+      border-top: 1px solid var(--border);
+      background: var(--nav-bg);
+    }
+
+    /* ==================== TELA DE BLOQUEIO (z:70) ==================== */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 70;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: max(var(--sys-safe-top), 24px) 18px calc(var(--effective-safe-bottom) + 24px);
+      background:
+        radial-gradient(circle at 50% 18%, var(--rad-1), transparent 52%),
+        radial-gradient(circle at 20% 82%, var(--rad-2), transparent 44%),
+        linear-gradient(168deg, var(--bg-1) 0%, var(--bg-2) 55%, var(--bg-3) 100%);
+      transition: opacity 0.34s ease, transform 0.34s ease;
+    }
+    #lock-screen.unlocked {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+    .lock-card {
+      width: 100%;
+      max-width: 356px;
+      margin: auto 0;
+      padding: 26px 20px 22px;
+      text-align: center;
+    }
+    .lock-monogram {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-2);
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 20px;
+      font-weight: 700;
+      box-shadow: 0 0 28px var(--glow);
+    }
+    .pin-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin: 18px 0 8px;
+      min-height: 20px;
+    }
+    .pin-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 1.8px solid var(--accent);
+      transition: all 0.14s ease;
+    }
+    .pin-dot.filled {
+      background: var(--accent);
+      transform: scale(1.16);
+      box-shadow: 0 0 10px var(--glow);
+    }
+    .pin-sep { font-size: 13px; color: var(--dim); margin: 0 2px; user-select: none; }
+    .pin-dots.shake { animation: shake 0.4s ease; }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 266px;
+      margin: 10px auto 0;
+    }
+    .key-btn {
+      height: 54px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+    .key-btn:active { transform: scale(0.92); background: rgba(255, 255, 255, 0.18); }
+    .key-btn.meta { font-size: 13px; font-weight: 600; color: var(--muted); background: transparent; border-color: var(--border); }
+
+    /* ==================== TOAST & CORAÇÕES (z:90) ==================== */
+    #toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--bottom-nav-core) + var(--effective-safe-bottom) + 14px);
+      transform: translateX(-50%) translateY(20px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      max-width: calc(100% - 28px);
+      text-align: center;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .heart-pop {
+      position: fixed;
+      z-index: 90;
+      pointer-events: none;
+      font-size: 20px;
+      animation: floatUp 1.4s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+      20% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx), -125px) scale(1.15); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+  <div id="toast" class="glass-strong" role="status" aria-live="polite"></div>
+
+  <!-- ==================== TELA DE BLOQUEIO ==================== -->
+  <div id="lock-screen" role="dialog" aria-modal="true" aria-label="Tela de bloqueio">
+    <div class="lock-card glass-strong">
+      <div class="lock-monogram" aria-hidden="true">G&amp;R</div>
+      <h1 class="serif" style="font-size:27px; font-weight:600;">Gustavo &amp; Renato</h1>
+      <p class="kicker mt-1">Nossa História</p>
+      <p style="font-size:13px; color:var(--muted); margin-top:10px;">Digite nossa data especial para entrar</p>
+      <div id="pin-dots" class="pin-dots" aria-live="polite"></div>
+      <p id="pin-feedback" style="min-height:20px; font-size:12px; color:var(--danger); margin-top:4px;"></p>
+      <div id="keypad" class="keypad">
+        <button class="key-btn" data-key="1" type="button">1</button>
+        <button class="key-btn" data-key="2" type="button">2</button>
+        <button class="key-btn" data-key="3" type="button">3</button>
+        <button class="key-btn" data-key="4" type="button">4</button>
+        <button class="key-btn" data-key="5" type="button">5</button>
+        <button class="key-btn" data-key="6" type="button">6</button>
+        <button class="key-btn" data-key="7" type="button">7</button>
+        <button class="key-btn" data-key="8" type="button">8</button>
+        <button class="key-btn" data-key="9" type="button">9</button>
+        <button class="key-btn meta" id="key-clear" type="button" aria-label="Limpar">Limpar</button>
+        <button class="key-btn" data-key="0" type="button">0</button>
+        <button class="key-btn meta" id="key-back" type="button" aria-label="Apagar">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APP PRINCIPAL ==================== -->
+  <div id="app-shell">
+    <header class="app-header">
+      <div class="row gap-2" style="min-width:0;">
+        <div class="monogram" aria-hidden="true">G&amp;R</div>
+        <div style="min-width:0;">
+          <div class="row gap-2 wrap">
+            <span class="kicker">Nossa História</span>
+            <span id="sync-badge" class="sync-badge"><span class="sync-dot"></span><span id="sync-text">Modo Local</span></span>
+          </div>
+          <h1 class="serif" style="font-size:20px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Gustavo &amp; Renato</h1>
+        </div>
+      </div>
+      <div class="row gap-1" style="flex-shrink:0;">
+        <button id="btn-header-settings" class="icon-btn" type="button" title="Ajustes" aria-label="Abrir Ajustes">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01A1.65 1.65 0 0010 3.09V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"></path>
+          </svg>
+        </button>
+        <button id="btn-header-lock" class="icon-btn" type="button" title="Bloquear app" aria-label="Bloquear app">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+            <path d="M8 11V7a4 4 0 018 0v4"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ABA 1: INÍCIO -->
+    <section id="tab-home" class="tab-panel active">
+      <!-- Contadores ao Vivo -->
+      <div class="glass" style="padding:15px;">
+        <div class="between mb-2">
+          <span class="kicker">Namoro Oficial</span>
+          <span style="font-size:11px; color:var(--dim);">07/08/2026</span>
+        </div>
+        <div class="grid-4">
+          <div class="time-box"><div id="dn-days" class="time-val tnum">0</div><div class="time-lbl">Dias</div></div>
+          <div class="time-box"><div id="dn-hours" class="time-val tnum">00</div><div class="time-lbl">Horas</div></div>
+          <div class="time-box"><div id="dn-mins" class="time-val tnum">00</div><div class="time-lbl">Min</div></div>
+          <div class="time-box"><div id="dn-secs" class="time-val tnum">00</div><div class="time-lbl">Seg</div></div>
+        </div>
+        <div class="between mt-2 wrap gap-1" style="font-size:11px; color:var(--muted); padding:0 2px;">
+          <span>Desde o 1º encontro no Fortnite (<strong style="color:var(--accent-2);">Dez/2021</strong>)</span>
+          <strong id="fr-summary" style="color:var(--accent);" class="tnum">0a 0m 0d</strong>
+        </div>
+      </div>
+
+      <!-- Distância & Presença -->
+      <div class="glass mt-3" style="padding:15px;">
+        <div class="between mb-2 gap-2">
+          <span class="kicker">São Paulo, SP ↔ Lapa, PR (~400 km)</span>
+          <span id="lbl-ping-count" style="font-size:11px; font-weight:700; color:var(--accent); flex-shrink:0;">0 ♥</span>
+        </div>
+        <div class="grid-2 mb-3">
+          <div id="p-card-gustavo" class="presence-card">
+            <div id="p-gustavo-emoji" style="font-size:24px;">😍</div>
+            <div class="serif" style="font-size:15px; font-weight:600;">Gustavo</div>
+            <div style="font-size:10px; color:var(--dim);">São Paulo, SP</div>
+            <div id="p-gustavo-mood" style="font-size:11px; color:var(--accent-2); margin-top:4px;">Com saudade</div>
+          </div>
+          <div id="p-card-renato" class="presence-card">
+            <div id="p-renato-emoji" style="font-size:24px;">🥰</div>
+            <div class="serif" style="font-size:15px; font-weight:600;">Renato</div>
+            <div style="font-size:10px; color:var(--dim);">Lapa, PR</div>
+            <div id="p-renato-mood" style="font-size:11px; color:var(--accent-2); margin-top:4px;">Pensando em você</div>
+          </div>
+        </div>
+        <div id="mood-chips" class="chip-wrap mb-3"></div>
+        <div class="row gap-2 wrap">
+          <button id="btn-ping-kiss" class="btn-primary" type="button" style="flex:1; min-width:130px;">💋 Mandei um beijo</button>
+          <button id="btn-ping-miss" class="btn-ghost" type="button" style="flex:1; min-width:130px;">♡ Com saudade</button>
+        </div>
+        <p id="lbl-last-ping" class="text-center mt-2" style="font-size:11px; color:var(--muted); min-height:15px;"></p>
+      </div>
+
+      <!-- Card Interativo Próximo Encontro -->
+      <div id="home-nm-card" class="glass nm-home-card mt-3" style="padding:15px;" role="button" tabindex="0" aria-label="Abrir página Próximo Encontro">
+        <div class="between mb-2 gap-2">
+          <div style="min-width:0;">
+            <span class="kicker">Próximo Encontro</span>
+            <h2 id="home-nm-title" class="serif" style="font-size:18px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Definir nosso encontro</h2>
+          </div>
+          <button id="btn-home-nm-edit" class="btn-ghost" type="button" style="padding:6px 12px; font-size:11.5px; flex-shrink:0;">Editar data</button>
+        </div>
+
+        <div id="home-nm-timer" class="grid-4 hidden">
+          <div class="time-box"><div id="cd-d" class="time-val tnum">0</div><div class="time-lbl">Dias</div></div>
+          <div class="time-box"><div id="cd-h" class="time-val tnum">00</div><div class="time-lbl">Horas</div></div>
+          <div class="time-box"><div id="cd-m" class="time-val tnum">00</div><div class="time-lbl">Min</div></div>
+          <div class="time-box"><div id="cd-s" class="time-val tnum">00</div><div class="time-lbl">Seg</div></div>
+        </div>
+
+        <div id="home-nm-msg" class="text-center" style="padding:12px 10px; border-radius:14px; background:rgba(0,0,0,0.24); border:1px dashed var(--border-strong); font-size:12.5px; color:var(--accent-2); line-height:1.45;">
+          Ainda sem data marcada — toque para definir nosso próximo encontro
+        </div>
+
+        <div class="between mt-2 wrap gap-1" style="font-size:11px; color:var(--muted);">
+          <span id="home-nm-date"></span>
+          <span id="home-nm-loc" style="color:var(--accent-2); font-weight:600;"></span>
+        </div>
+        <p id="home-nm-note" class="mt-1" style="font-size:11.5px; color:var(--muted);"></p>
+        <p id="home-nm-updated" class="mt-1" style="font-size:10px; color:var(--dim);"></p>
+      </div>
+
+      <!-- Mural de Recadinhos -->
+      <div class="glass mt-3" style="padding:15px;">
+        <div class="between mb-3">
+          <span class="kicker">Mural de Recadinhos</span>
+          <button id="btn-open-new-note" class="btn-primary" type="button" style="padding:6px 13px; font-size:12px;">+ Novo recado</button>
+        </div>
+        <div id="notes-list" class="col gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ABA 2: HISTÓRIA -->
+    <section id="tab-history" class="tab-panel">
+      <div class="between mb-4 gap-2">
+        <div>
+          <span class="kicker">Linha do Tempo</span>
+          <h2 class="serif" style="font-size:25px; font-weight:600;">Nossa História</h2>
+        </div>
+        <button id="btn-new-milestone" class="btn-primary" type="button">+ Adicionar momento</button>
+      </div>
+      <div id="timeline-list" class="timeline"></div>
+    </section>
+
+    <!-- ABA 3: GALERIA -->
+    <section id="tab-gallery" class="tab-panel">
+      <div class="between mb-4 gap-2">
+        <div>
+          <span class="kicker">Álbum Polaroid</span>
+          <h2 class="serif" style="font-size:25px; font-weight:600;">Galeria</h2>
+        </div>
+        <label class="btn-primary" role="button" style="cursor:pointer;">
+          + Adicionar foto
+          <input id="in-photo-file" type="file" accept="image/*" class="hidden" />
+        </label>
+      </div>
+      <div id="gallery-list"></div>
+    </section>
+
+    <!-- ABA 4: CARTAS & VALES -->
+    <section id="tab-letters" class="tab-panel">
+      <div class="between mb-3 gap-2">
+        <div>
+          <span class="kicker">Feito com amor</span>
+          <h2 class="serif" style="font-size:25px; font-weight:600;">Cartas &amp; Vales</h2>
+        </div>
+        <button id="btn-new-lv" class="btn-primary" type="button">+ Escrever carta</button>
+      </div>
+      <div class="segmented">
+        <button id="seg-letters" class="seg-btn active" type="button">Cartas</button>
+        <button id="seg-vouchers" class="seg-btn" type="button">Vales</button>
+      </div>
+      <div id="letters-list" class="col gap-3"></div>
+      <div id="vouchers-list" class="col gap-3 hidden"></div>
+    </section>
+
+    <!-- ABA 5: AJUSTES -->
+    <section id="tab-settings" class="tab-panel">
+      <div class="mb-4">
+        <span class="kicker">Configurações</span>
+        <h2 class="serif" style="font-size:25px; font-weight:600;">Ajustes</h2>
+      </div>
+
+      <!-- Identidade local -->
+      <div class="glass mb-3" style="padding:15px;">
+        <h3 class="serif mb-1" style="font-size:17px;">Quem está usando este celular?</h3>
+        <p style="font-size:11.5px; color:var(--dim); margin-bottom:10px;">Salvo apenas neste aparelho (não sincroniza).</p>
+        <div class="grid-2">
+          <button id="set-user-gustavo" class="btn-ghost" type="button">Gustavo<br><small style="font-weight:500;">São Paulo, SP</small></button>
+          <button id="set-user-renato" class="btn-ghost" type="button">Renato<br><small style="font-weight:500;">Lapa, PR</small></button>
+        </div>
+      </div>
+
+      <!-- Barra de navegação Android (local por aparelho) -->
+      <div class="glass mb-3" style="padding:15px;">
+        <h3 class="serif mb-1" style="font-size:17px;">Barra de navegação (Android)</h3>
+        <p style="font-size:11.5px; color:var(--dim); margin-bottom:10px;">Ajuste o espaço inferior se o celular usar os 3 botões virtuais (Voltar, Início, Recentes).</p>
+        <div class="grid-3">
+          <button class="btn-ghost nav-mode-btn" data-nav-pick="buttons" type="button" style="font-size:11px; padding:8px 6px;">3 botões<br><small>(+56px)</small></button>
+          <button class="btn-ghost nav-mode-btn" data-nav-pick="buttons-extra" type="button" style="font-size:11px; padding:8px 6px;">Extra<br><small>(+76px)</small></button>
+          <button class="btn-ghost nav-mode-btn" data-nav-pick="gestures" type="button" style="font-size:11px; padding:8px 6px;">Gestos<br><small>(+16px)</small></button>
+        </div>
+      </div>
+
+      <!-- Atalho Próximo Encontro -->
+      <div class="glass mb-3" style="padding:15px;">
+        <div class="between gap-2 wrap">
+          <div>
+            <h3 class="serif" style="font-size:17px;">Próximo Encontro</h3>
+            <p style="font-size:11.5px; color:var(--muted);">Defina data, horário, cidade e planos</p>
+          </div>
+          <button id="btn-set-nm" class="btn-primary" type="button">Editar data</button>
+        </div>
+      </div>
+
+      <!-- Temas -->
+      <div class="glass mb-3" style="padding:15px;">
+        <h3 class="serif mb-2" style="font-size:17px;">Tema Visual</h3>
+        <div class="grid-3">
+          <button class="theme-card" data-theme-pick="wine" type="button" style="background:linear-gradient(145deg,#14070d,#240c18);">
+            <span style="display:inline-block;width:11px;height:11px;border-radius:99px;background:#e8b4b8;margin-bottom:4px;"></span>
+            <div style="font-size:10.5px;font-weight:700;color:#fdf4f5;">Noite Vinho</div>
+          </button>
+          <button class="theme-card" data-theme-pick="midnight" type="button" style="background:linear-gradient(145deg,#070f20,#10203e);">
+            <span style="display:inline-block;width:11px;height:11px;border-radius:99px;background:#b8cef0;margin-bottom:4px;"></span>
+            <div style="font-size:10.5px;font-weight:700;color:#f3f7ff;">Meia-Noite</div>
+          </button>
+          <button class="theme-card" data-theme-pick="sunset" type="button" style="background:linear-gradient(145deg,#1a0d1c,#31152c);">
+            <span style="display:inline-block;width:11px;height:11px;border-radius:99px;background:#f3c2b0;margin-bottom:4px;"></span>
+            <div style="font-size:10.5px;font-weight:700;color:#fff7f4;">Pôr do Sol Rosé</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sincronização Firebase -->
+      <div class="glass mb-3" style="padding:15px;">
+        <div class="between mb-2">
+          <h3 class="serif" style="font-size:17px;">Sincronização em tempo real</h3>
+          <span id="set-sync-text" style="font-size:11px; font-weight:700; color:var(--accent-2);">Modo Local</span>
+        </div>
+        <label class="field-label" for="in-room-code">Código da sala do casal</label>
+        <div class="row gap-2 mb-2">
+          <input id="in-room-code" class="field-input" placeholder="gustavo-renato-070826-sppr" />
+          <button id="btn-join-room" class="btn-primary" type="button" style="flex-shrink:0;">Conectar</button>
+        </div>
+        <button id="btn-copy-room" class="btn-ghost mb-2" type="button" style="width:100%;">Copiar código da sala</button>
+
+        <details class="adv-box mt-1">
+          <summary>▸ Configuração avançada (Firebase próprio)</summary>
+          <div class="col gap-2 mt-2">
+            <label class="field-label" for="in-fb-config">Cole o JSON do seu projeto Firebase</label>
+            <textarea id="in-fb-config" class="field-input" style="font-family:monospace; font-size:11px; min-height:110px;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}'></textarea>
+            <p id="fb-err-msg" style="font-size:11.5px; color:var(--danger); min-height:16px;"></p>
+            <div class="row gap-2 wrap">
+              <button id="btn-save-fb" class="btn-primary" type="button" style="flex:1;">Salvar e conectar</button>
+              <button id="btn-reset-fb" class="btn-danger" type="button">Voltar p/ Modo Local</button>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <!-- Backup & Dados -->
+      <div class="glass mb-3" style="padding:15px;">
+        <h3 class="serif mb-2" style="font-size:17px;">Backup &amp; Dados</h3>
+        <div class="row gap-2 wrap">
+          <button id="btn-export" class="btn-ghost" type="button">Exportar backup (JSON)</button>
+          <label class="btn-ghost" role="button" style="cursor:pointer;">
+            Importar backup (JSON)
+            <input id="in-import" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btn-reset-all" class="btn-danger" type="button">Limpar dados locais</button>
+        </div>
+      </div>
+
+      <button id="btn-settings-lock" class="btn-ghost" type="button" style="width:100%;">🔒 Bloquear app agora</button>
+    </section>
+  </div>
+
+  <!-- ==================== NAVEGAÇÃO INFERIOR (z:30) ==================== -->
+  <nav class="bottom-nav" aria-label="Navegação principal">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="tab-home" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-history" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span>História</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-gallery" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg>
+        <span>Galeria</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-letters" type="button">
+        <span id="nav-letters-dot" class="nav-dot hidden"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+        <span>Cartas</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-settings" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33h.01A1.65 1.65 0 0010 3.09V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82v.01a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== PÁGINA CHEIA: PRÓXIMO ENCONTRO (z:40) ==================== -->
+  <div id="next-meeting-page" role="dialog" aria-modal="true" aria-label="Próximo Encontro">
+    <div class="nm-topbar">
+      <div class="between" style="max-width:480px; margin:0 auto;">
+        <button id="btn-nm-back" class="btn-ghost" type="button" style="min-width:96px;">← Voltar</button>
+        <span class="kicker">Próximo Encontro</span>
+        <div style="width:96px;"></div>
+      </div>
+    </div>
+
+    <div class="nm-scroll">
+      <div class="nm-body">
+        <!-- Pré-visualização ao vivo -->
+        <div class="glass mb-3" style="padding:18px 15px; text-align:center;">
+          <p id="nm-prev-kicker" class="kicker mb-1">Pré-visualização ao vivo</p>
+          <h2 id="nm-prev-title" class="serif" style="font-size:23px; font-weight:600; line-height:1.25;">Nosso próximo encontro</h2>
+          <p id="nm-prev-date" style="font-size:12.5px; color:var(--muted); margin-top:5px;">Escolha uma data abaixo</p>
+
+          <div id="nm-prev-timer" class="grid-4 mt-3 hidden">
+            <div class="time-box"><div id="nm-d" class="time-val tnum">0</div><div class="time-lbl">Dias</div></div>
+            <div class="time-box"><div id="nm-h" class="time-val tnum">00</div><div class="time-lbl">Horas</div></div>
+            <div class="time-box"><div id="nm-m" class="time-val tnum">00</div><div class="time-lbl">Min</div></div>
+            <div class="time-box"><div id="nm-s" class="time-val tnum">00</div><div class="time-lbl">Seg</div></div>
+          </div>
+
+          <div id="nm-prev-msg" class="mt-3 hidden" style="padding:12px; border-radius:14px; background:rgba(0,0,0,0.26); border:1px solid var(--border-strong); font-size:13px; color:var(--accent-2); line-height:1.45;"></div>
+          <p id="nm-prev-loc" class="mt-2" style="font-size:11.5px; color:var(--accent-2); font-weight:600;"></p>
+          <button id="btn-nm-history" class="btn-ghost hidden mt-3" type="button" style="width:100%;">Registrar na História</button>
+        </div>
+
+        <!-- Formulário -->
+        <div class="glass col gap-3" style="padding:16px;">
+          <h3 class="serif" style="font-size:18px;">Editar detalhes</h3>
+
+          <div>
+            <label class="field-label" for="nm-in-title">Título / Ocasião</label>
+            <input id="nm-in-title" class="field-input" type="text" placeholder="Ex.: Nosso fim de semana juntos" maxlength="80" />
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label class="field-label" for="nm-in-date">Data</label>
+              <input id="nm-in-date" class="field-input" type="date" />
+            </div>
+            <div>
+              <label class="field-label" for="nm-in-time">Horário (opcional)</label>
+              <div class="row gap-1">
+                <input id="nm-in-time" class="field-input" type="time" style="flex:1; min-width:0;" />
+                <button id="btn-nm-clear-time" class="btn-ghost" type="button" title="Limpar horário" aria-label="Limpar horário" style="padding:0 12px; flex-shrink:0;">×</button>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="nm-in-loc">Local / Cidade</label>
+            <input id="nm-in-loc" class="field-input" type="text" placeholder="Ex.: São Paulo, SP" maxlength="80" />
+            <div class="chip-wrap mt-2">
+              <button class="chip nm-city-chip" type="button" data-city="São Paulo, SP">São Paulo, SP</button>
+              <button class="chip nm-city-chip" type="button" data-city="Lapa, PR">Lapa, PR</button>
+              <button class="chip nm-city-chip" type="button" data-city="Curitiba, PR">Curitiba, PR</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="field-label" for="nm-in-note">Planos / Observações</label>
+            <textarea id="nm-in-note" class="field-input" placeholder="Passeios, filmes, comida, horário da viagem..." maxlength="400"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nm-footer">
+      <div class="nm-footer-inner">
+        <button id="btn-nm-clear" class="btn-danger" type="button" style="flex-shrink:0;">Limpar data</button>
+        <button id="btn-nm-save" class="btn-primary" type="button" style="flex:1;">Salvar e sincronizar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX GALERIA (z:60) ==================== -->
+  <div id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de foto">
+    <div class="lb-topbar">
+      <div class="between" style="max-width:480px; margin:0 auto;">
+        <span id="lb-counter" class="kicker">Foto 1 de 1</span>
+        <button id="lb-btn-close" class="btn-ghost" type="button">× Fechar</button>
+      </div>
+    </div>
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="" />
+      <p id="lb-caption" class="serif mt-3 text-center" style="font-size:17px; color:var(--text);"></p>
+      <p id="lb-date" class="mt-1 text-center" style="font-size:11px; color:var(--dim);"></p>
+    </div>
+    <div class="lb-footer">
+      <div class="between gap-2" style="max-width:480px; margin:0 auto;">
+        <button id="lb-btn-prev" class="btn-ghost" type="button">‹ Anterior</button>
+        <button id="lb-btn-del" class="btn-danger" type="button">Excluir</button>
+        <button id="lb-btn-next" class="btn-ghost" type="button">Próxima ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL INTERNO (z:50) ==================== -->
+  <div id="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-box" class="glass-strong"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'gustavo_renato_nossa_historia_v3';
+      const LOCAL_USER_KEY = 'gustavo_renato_identity_v3';
+      const NAV_MODE_KEY = 'gustavo_renato_nav_mode_v3';
+      const CUSTOM_FB_KEY = 'gustavo_renato_fb_config_v3';
+      const SESSION_UNLOCK_KEY = 'gustavo_renato_unlocked_v3';
+
+      const PIN_TARGET = '07082026';
+      const OFFICIAL_DATE = '2026-08-07';
+      const MET_DATE = '2021-12-01';
+
+      const MOODS = [
+        { emoji: '😍', label: 'Com saudade' },
+        { emoji: '🥰', label: 'Pensando em você' },
+        { emoji: '😊', label: 'Feliz' },
+        { emoji: '🎮', label: 'Jogando' },
+        { emoji: '💼', label: 'Ocupado' },
+        { emoji: '😴', label: 'Com sono' }
+      ];
+
+      function defaultState() {
+        return {
+          theme: 'wine',
+          roomCode: 'gustavo-renato-070826-sppr',
+          nextMeeting: { title: '', date: '', time: '', location: '', note: '', updatedBy: '', updatedAt: 0 },
+          presence: {
+            gustavo: { emoji: '😍', mood: 'Com saudade', pingCount: 0, lastPingText: '', updatedAt: 0 },
+            renato: { emoji: '🥰', mood: 'Pensando em você', pingCount: 0, lastPingText: '', updatedAt: 0 }
+          },
+          notes: [
+            { id: 'nt_1', author: 'gustavo', text: 'Cada dia mais feliz por ter você na minha vida, Renato. Te amo! 💕', time: 'Hoje' }
+          ],
+          timeline: [
+            { id: 'tl_1', emoji: '🎮', category: 'Encontro', date: 'Dezembro de 2021', title: 'Primeira partida no Fortnite', description: 'Entre uma partida e outra, começou uma amizade que virou o nosso maior amor.', author: 'gustavo', createdAt: 1 },
+            { id: 'tl_2', emoji: '✨', category: 'Amizade', date: '2022 – 2025', title: 'Nossa amizade crescendo', description: 'Conversas infinitas, risadas e a certeza de que a gente combinava demais.', author: 'renato', createdAt: 2 },
+            { id: 'tl_3', emoji: '💕', category: 'Namoro', date: '07/08/2026', title: 'Namoro oficial', description: 'O dia em que Gustavo & Renato virou oficialmente a nossa história.', author: 'gustavo', createdAt: 3 },
+            { id: 'tl_4', emoji: '🚌', category: 'Viagem', date: 'Outubro de 2026', title: 'Viagem de SP até Lapa', description: 'Atravessando ~400 km só para matar a saudade e ficar pertinho.', author: 'gustavo', createdAt: 4 }
+          ],
+          gallery: [],
+          letters: [
+            {
+              id: 'lt_1',
+              title: 'Para o meu amor, Renato',
+              date: '07/08/2026',
+              author: 'gustavo',
+              readBy: ['gustavo'],
+              body: 'Meu amor,\n\nObrigado por transformar cada partida, cada conversa e cada dia em algo tão especial. Mesmo com a distância entre São Paulo e Lapa, você é o meu lugar favorito.\n\nTe amo muito!\nGustavo 💕',
+              createdAt: 1
+            },
+            {
+              id: 'lt_2',
+              title: 'Para você, Gustavo',
+              date: '07/08/2026',
+              author: 'renato',
+              readBy: ['renato'],
+              body: 'Gustavo,\n\nDesde dezembro de 2021 nossa história só ficou mais bonita. Mal posso esperar pelos próximos encontros e por tudo que ainda vamos viver juntos.\n\nCom todo meu carinho,\nRenato ❤️',
+              createdAt: 2
+            }
+          ],
+          vouchers: [
+            { id: 'vc_1', title: 'Vale Noite de Filme', icon: '🎬', redeemed: false, redeemedBy: '', redeemedAt: '' },
+            { id: 'vc_2', title: 'Vale Maratona de Fortnite', icon: '🎮', redeemed: false, redeemedBy: '', redeemedAt: '' },
+            { id: 'vc_3', title: 'Vale Jantar Especial', icon: '🍕', redeemed: false, redeemedBy: '', redeemedAt: '' },
+            { id: 'vc_4', title: 'Vale Abraço Demorado', icon: '🤗', redeemed: false, redeemedBy: '', redeemedAt: '' }
+          ]
+        };
+      }
+
+      // ==================== HELPERS ====================
+      const $ = (id) => document.getElementById(id);
+      const escapeHtml = (s) => String(s || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+      const uid = (p) => `${p}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const userLabel = (u) => (u === 'renato' ? 'Renato' : 'Gustavo');
+
+      function lsGet(k, fallback) {
+        try { const v = localStorage.getItem(k); return v === null ? fallback : v; } catch { return fallback; }
+      }
+      function lsSet(k, v) {
+        try { localStorage.setItem(k, v); } catch {}
+      }
+      function lsDel(k) {
+        try { localStorage.removeItem(k); } catch {}
+      }
+
+      function parseLocalDate(str) {
+        if (!str || typeof str !== 'string') return null;
+        const p = str.split('-').map(Number);
+        if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return null;
+        return new Date(p[0], p[1] - 1, p[2], 0, 0, 0, 0);
+      }
+
+      function parseLocalDateTime(dateStr, timeStr) {
+        const base = parseLocalDate(dateStr);
+        if (!base) return null;
+        if (timeStr && /^\d{2}:\d{2}$/.test(timeStr)) {
+          const t = timeStr.split(':').map(Number);
+          base.setHours(t[0] || 0, t[1] || 0, 0, 0);
+        }
+        return base;
+      }
+
+      function fmtDateNice(dateStr, timeStr) {
+        const dt = parseLocalDateTime(dateStr, timeStr);
+        if (!dt) return '';
+        const datePart = dt.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+        return timeStr ? `${datePart} às ${timeStr}` : datePart;
+      }
+
+      function calendarDiff(isoStart) {
+        const now = new Date();
+        const start = parseLocalDate(isoStart);
+        if (!start || start > now) return { years: 0, months: 0, days: 0, totalDays: 0, hours: 0, mins: 0, secs: 0 };
+        let years = now.getFullYear() - start.getFullYear();
+        let months = now.getMonth() - start.getMonth();
+        let days = now.getDate() - start.getDate();
+        if (days < 0) {
+          months--;
+          days += new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+        }
+        if (months < 0) {
+          years--;
+          months += 12;
+        }
+        const diffMs = now.getTime() - start.getTime();
+        const totalDays = Math.floor(diffMs / 86400000);
+        return { years, months, days, totalDays, hours: now.getHours(), mins: now.getMinutes(), secs: now.getSeconds() };
+      }
+
+      function loadState() {
+        try {
+          const raw = lsGet(STORAGE_KEY, '');
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          const def = defaultState();
+          return {
+            ...def,
+            ...parsed,
+            nextMeeting: { ...def.nextMeeting, ...(parsed.nextMeeting || {}) },
+            presence: {
+              gustavo: { ...def.presence.gustavo, ...(parsed.presence?.gustavo || {}) },
+              renato: { ...def.presence.renato, ...(parsed.presence?.renato || {}) }
+            },
+            notes: Array.isArray(parsed.notes) ? parsed.notes : def.notes,
+            timeline: Array.isArray(parsed.timeline) ? parsed.timeline : def.timeline,
+            gallery: Array.isArray(parsed.gallery) ? parsed.gallery : def.gallery,
+            letters: Array.isArray(parsed.letters) ? parsed.letters : def.letters,
+            vouchers: Array.isArray(parsed.vouchers) ? parsed.vouchers : def.vouchers
+          };
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let localUser = lsGet(LOCAL_USER_KEY, '');
+      let navMode = lsGet(NAV_MODE_KEY, 'buttons');
+      if (!['buttons', 'buttons-extra', 'gestures'].includes(navMode)) navMode = 'buttons';
+      let currentTab = 'tab-home';
+      let activeLV = 'letters';
+      let lbIndex = -1;
+      let pinBuffer = '';
+      let pinBusy = false;
+
+      // Firebase runtime
+      let fbDb = null;
+      let fbMod = null;
+      let fbUnsub = null;
+      let isCloud = false;
+
+      function applyNavMode(mode) {
+        navMode = ['buttons', 'buttons-extra', 'gestures'].includes(mode) ? mode : 'buttons';
+        document.documentElement.dataset.navMode = navMode;
+        lsSet(NAV_MODE_KEY, navMode);
+        document.querySelectorAll('.nav-mode-btn').forEach((b) => {
+          b.classList.toggle('active-opt', b.getAttribute('data-nav-pick') === navMode);
+        });
+      }
+
+      function applyTheme(t) {
+        const valid = ['wine', 'midnight', 'sunset'].includes(t) ? t : 'wine';
+        state.theme = valid;
+        document.documentElement.dataset.theme = valid;
+        document.querySelectorAll('.theme-card').forEach((c) => {
+          c.classList.toggle('active', c.getAttribute('data-theme-pick') === valid);
+        });
+      }
+
+      function saveLocal() {
+        lsSet(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function saveAndSync() {
+        saveLocal();
+        if (isCloud && fbDb && fbMod) {
+          const ref = fbMod.doc(fbDb, 'couples_rooms', state.roomCode);
+          fbMod.setDoc(ref, { payload: JSON.stringify(state), updatedAt: Date.now() }, { merge: true }).catch(() => {
+            setSyncUI('local', 'Modo Local');
+          });
+        }
+      }
+
+      function setSyncUI(mode, label) {
+        const b = $('sync-badge');
+        b.className = 'sync-badge ' + (mode === 'live' ? 'live' : mode === 'syncing' ? 'syncing' : '');
+        $('sync-text').textContent = label;
+        $('set-sync-text').textContent = label;
+      }
+
+      function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.remove('show'), 2800);
+      }
+
+      function burstHearts(x, y, n = 10) {
+        const icons = ['♡', '♥', '💕', '✦'];
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement('span');
+          el.className = 'heart-pop';
+          el.textContent = icons[i % icons.length];
+          el.style.left = `${x - 8 + (Math.random() * 26 - 13)}px`;
+          el.style.top = `${y - 8}px`;
+          el.style.color = i % 2 === 0 ? 'var(--accent)' : 'var(--accent-2)';
+          el.style.setProperty('--dx', `${(Math.random() * 110 - 55).toFixed(0)}px`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1450);
+        }
+      }
+
+      // ==================== PILHA DO BOTÃO VOLTAR DO ANDROID (History API) ====================
+      function pushHistory(tag) {
+        try {
+          window.history.pushState({ grApp: tag, ts: Date.now() }, '');
+        } catch {}
+      }
+
+      function popOverlayQuietly(fromPopstate) {
+        if ($('lightbox').classList.contains('open')) {
+          closeLightboxUI();
+          return true;
+        }
+        if ($('modal-backdrop').classList.contains('open')) {
+          closeModalUI();
+          return true;
+        }
+        if ($('next-meeting-page').classList.contains('open')) {
+          closeNMPageUI();
+          return true;
+        }
+        if (currentTab !== 'tab-home') {
+          switchTab('tab-home', fromPopstate);
+          return true;
+        }
+        return false;
+      }
+
+      window.addEventListener('popstate', () => {
+        popOverlayQuietly(true);
+      });
+
+      // ==================== MODAIS ====================
+      function openModal(titleHtml, bodyHtml) {
+        const wasOpen = $('modal-backdrop').classList.contains('open');
+        $('modal-box').innerHTML = `
+          <div class="between gap-2 mb-3">
+            <h3 class="serif" style="font-size:21px; font-weight:600;">${titleHtml}</h3>
+            <button id="modal-x-close" class="icon-btn" type="button" aria-label="Fechar" style="width:40px;height:40px;">×</button>
+          </div>
+          ${bodyHtml}
+        `;
+        $('modal-backdrop').classList.add('open');
+        $('modal-x-close').addEventListener('click', closeModal);
+        if (!wasOpen) pushHistory('modal');
+      }
+
+      function closeModalUI() {
+        $('modal-backdrop').classList.remove('open');
+        $('modal-box').innerHTML = '';
+      }
+
+      function closeModal() {
+        if (!$('modal-backdrop').classList.contains('open')) return;
+        closeModalUI();
+      }
+
+      function confirmBox(title, msg, confirmLabel, onYes) {
+        openModal(escapeHtml(title), `
+          <p style="font-size:13.5px; color:var(--muted); line-height:1.5; margin-bottom:16px;">${escapeHtml(msg)}</p>
+          <div class="row gap-2" style="justify-content:flex-end;">
+            <button id="m-cancel" class="btn-ghost" type="button">Cancelar</button>
+            <button id="m-confirm" class="btn-danger" type="button">${escapeHtml(confirmLabel)}</button>
+          </div>
+        `);
+        $('m-cancel').addEventListener('click', closeModal);
+        $('m-confirm').addEventListener('click', () => { closeModalUI(); onYes(); });
+      }
+
+      // ==================== LIGHTBOX ====================
+      function openLightbox(idx) {
+        if (!state.gallery.length) return;
+        lbIndex = Math.max(0, Math.min(idx, state.gallery.length - 1));
+        renderLightbox();
+        if (!$('lightbox').classList.contains('open')) {
+          $('lightbox').classList.add('open');
+          pushHistory('lightbox');
+        }
+      }
+
+      function renderLightbox() {
+        const p = state.gallery[lbIndex];
+        if (!p) return closeLightboxUI();
+        $('lb-counter').textContent = `Foto ${lbIndex + 1} de ${state.gallery.length}`;
+        $('lb-img').src = p.dataUrl;
+        $('lb-img').alt = p.caption || 'Foto';
+        $('lb-caption').textContent = p.caption || 'Nossa memória';
+        $('lb-date').textContent = p.date || '';
+        $('lb-btn-prev').disabled = state.gallery.length <= 1;
+        $('lb-btn-next').disabled = state.gallery.length <= 1;
+      }
+
+      function closeLightboxUI() {
+        $('lightbox').classList.remove('open');
+        lbIndex = -1;
+      }
+
+      // ==================== FIREBASE DINÂMICO ====================
+      function getFbConfig() {
+        try {
+          const custom = lsGet(CUSTOM_FB_KEY, '');
+          if (custom) return JSON.parse(custom);
+        } catch {}
+        try {
+          if (typeof window.__firebase_config !== 'undefined' && window.__firebase_config) {
+            return typeof window.__firebase_config === 'string'
+              ? JSON.parse(window.__firebase_config)
+              : window.__firebase_config;
+          }
+        } catch {}
+        return null;
+      }
+
+      function validateFbConfig(obj) {
+        const req = ['apiKey', 'authDomain', 'projectId'];
+        return obj && typeof obj === 'object' && req.every((k) => typeof obj[k] === 'string' && obj[k].trim().length > 0);
+      }
+
+      async function initFirebase() {
+        if (fbUnsub) { try { fbUnsub(); } catch {} fbUnsub = null; }
+        isCloud = false;
+        const cfg = getFbConfig();
+        if (!validateFbConfig(cfg)) {
+          setSyncUI('local', 'Modo Local');
+          return;
+        }
+        setSyncUI('syncing', 'Sincronizando...');
+        try {
+          const [appM, authM, fsM] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+            import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+          ]);
+          const app = appM.getApps().length ? appM.getApps()[0] : appM.initializeApp(cfg);
+          const auth = authM.getAuth(app);
+          await authM.signInAnonymously(auth);
+          fbDb = fsM.getFirestore(app);
+          fbMod = fsM;
+          isCloud = true;
+          subscribeRoom();
+        } catch {
+          isCloud = false;
+          setSyncUI('local', 'Modo Local');
+        }
+      }
+
+      function subscribeRoom() {
+        if (!isCloud || !fbDb || !fbMod) return;
+        if (fbUnsub) { try { fbUnsub(); } catch {} fbUnsub = null; }
+        const ref = fbMod.doc(fbDb, 'couples_rooms', state.roomCode);
+        fbUnsub = fbMod.onSnapshot(ref, (snap) => {
+          setSyncUI('live', 'Ao vivo');
+          if (!snap.exists()) {
+            saveAndSync();
+            return;
+          }
+          try {
+            const raw = snap.data()?.payload;
+            if (!raw) return;
+            const remote = JSON.parse(raw);
+            const prevNM = JSON.stringify(state.nextMeeting || {});
+            state = {
+              ...defaultState(),
+              ...remote,
+              roomCode: state.roomCode,
+              theme: state.theme
+            };
+            saveLocal();
+            renderAll();
+            const nextNM = JSON.stringify(state.nextMeeting || {});
+            if (prevNM !== nextNM && remote.nextMeeting?.updatedBy && remote.nextMeeting.updatedBy !== localUser) {
+              toast(`${userLabel(remote.nextMeeting.updatedBy)} atualizou o Próximo Encontro 💕`);
+            }
+          } catch {}
+        }, () => {
+          setSyncUI('local', 'Modo Local');
+        });
+      }
+
+      // ==================== TELA DE BLOQUEIO ====================
+      function renderPinDots() {
+        const wrap = $('pin-dots');
+        wrap.innerHTML = '';
+        for (let i = 0; i < 8; i++) {
+          if (i === 2 || i === 4) {
+            const s = document.createElement('span');
+            s.className = 'pin-sep';
+            s.textContent = '/';
+            wrap.appendChild(s);
+          }
+          const d = document.createElement('span');
+          d.className = 'pin-dot' + (i < pinBuffer.length ? ' filled' : '');
+          wrap.appendChild(d);
+        }
+      }
+
+      function showLock() {
+        pinBuffer = '';
+        pinBusy = false;
+        $('pin-feedback').textContent = '';
+        renderPinDots();
+        $('lock-screen').classList.remove('unlocked', 'hidden');
+      }
+
+      function unlockApp() {
+        try { sessionStorage.setItem(SESSION_UNLOCK_KEY, '1'); } catch {}
+        $('lock-screen').classList.add('unlocked');
+        setTimeout(() => {
+          $('lock-screen').classList.add('hidden');
+          if (!localUser) openIdentityModal();
+        }, 340);
+      }
+
+      function pushDigit(d) {
+        if (pinBusy || pinBuffer.length >= 8) return;
+        pinBuffer += d;
+        $('pin-feedback').textContent = '';
+        renderPinDots();
+        if (pinBuffer.length === 8) {
+          if (pinBuffer === PIN_TARGET) {
+            pinBusy = true;
+            burstHearts(window.innerWidth / 2, window.innerHeight / 2, 12);
+            setTimeout(unlockApp, 240);
+          } else {
+            pinBusy = true;
+            $('pin-dots').classList.add('shake');
+            $('pin-feedback').textContent = 'Data incorreta, tente de novo';
+            setTimeout(() => {
+              $('pin-dots').classList.remove('shake');
+              pinBuffer = '';
+              renderPinDots();
+              pinBusy = false;
+            }, 600);
+          }
+        }
+      }
+
+      function openIdentityModal() {
+        openModal('Quem está usando este celular?', `
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Salvo só neste aparelho para identificar suas mensagens.</p>
+          <div class="grid-2">
+            <button id="id-gustavo" class="btn-primary" type="button" style="padding:14px 10px;">Gustavo<br><small style="font-weight:500;">São Paulo, SP</small></button>
+            <button id="id-renato" class="btn-primary" type="button" style="padding:14px 10px;">Renato<br><small style="font-weight:500;">Lapa, PR</small></button>
+          </div>
+        `);
+        $('id-gustavo').addEventListener('click', () => { setLocalUser('gustavo'); closeModalUI(); });
+        $('id-renato').addEventListener('click', () => { setLocalUser('renato'); closeModalUI(); });
+      }
+
+      function setLocalUser(u) {
+        localUser = u;
+        lsSet(LOCAL_USER_KEY, u);
+        renderAll();
+        toast(`Conectado como ${userLabel(u)} 💕`);
+      }
+
+      // ==================== NAVEGAÇÃO DE ABAS ====================
+      function switchTab(tabId, skipHistory) {
+        if (!$(tabId)) return;
+        const prev = currentTab;
+        currentTab = tabId;
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === tabId));
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tab') === tabId));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (!skipHistory && tabId !== 'tab-home' && prev !== tabId) {
+          pushHistory(tabId);
+        }
+      }
+
+      // ==================== CONTADORES & RENDER ====================
+      function meetingStatus(nm) {
+        if (!nm || !nm.date) return { mode: 'empty' };
+        const dayStart = parseLocalDate(nm.date);
+        if (!dayStart) return { mode: 'empty' };
+        const target = parseLocalDateTime(nm.date, nm.time);
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+
+        if (dayStart.getTime() === todayStart && (!nm.time || target.getTime() <= now.getTime())) {
+          return { mode: 'today' };
+        }
+        if (target.getTime() > now.getTime()) {
+          return { mode: 'upcoming', diff: target.getTime() - now.getTime(), isToday: dayStart.getTime() === todayStart };
+        }
+        const daysAgo = Math.max(1, Math.floor((todayStart - dayStart.getTime()) / 86400000));
+        return { mode: 'past', daysAgo };
+      }
+
+      function updateTimers() {
+        const d = calendarDiff(OFFICIAL_DATE);
+        $('dn-days').textContent = d.totalDays;
+        $('dn-hours').textContent = String(d.hours).padStart(2, '0');
+        $('dn-mins').textContent = String(d.mins).padStart(2, '0');
+        $('dn-secs').textContent = String(d.secs).padStart(2, '0');
+
+        const f = calendarDiff(MET_DATE);
+        $('fr-summary').textContent = `${f.years}a ${f.months}m ${f.days}d`;
+
+        const nm = state.nextMeeting || {};
+        const st = meetingStatus(nm);
+        if (st.mode === 'empty') {
+          $('home-nm-title').textContent = 'Definir nosso encontro';
+          $('home-nm-timer').classList.add('hidden');
+          $('home-nm-msg').classList.remove('hidden');
+          $('home-nm-msg').textContent = 'Ainda sem data marcada — toque para definir nosso próximo encontro';
+          $('home-nm-date').textContent = '';
+          $('home-nm-loc').textContent = '';
+          $('home-nm-note').textContent = '';
+          $('home-nm-updated').textContent = '';
+        } else if (st.mode === 'today') {
+          $('home-nm-title').textContent = nm.title || 'Nosso próximo encontro';
+          $('home-nm-timer').classList.add('hidden');
+          $('home-nm-msg').classList.remove('hidden');
+          $('home-nm-msg').textContent = 'É hoje! 💕';
+          $('home-nm-date').textContent = fmtDateNice(nm.date, nm.time);
+          $('home-nm-loc').textContent = nm.location || '';
+          $('home-nm-note').textContent = nm.note || '';
+          $('home-nm-updated').textContent = nm.updatedBy ? `Atualizado por ${userLabel(nm.updatedBy)}` : '';
+        } else if (st.mode === 'past') {
+          $('home-nm-title').textContent = nm.title || 'Nosso último encontro';
+          $('home-nm-timer').classList.add('hidden');
+          $('home-nm-msg').classList.remove('hidden');
+          $('home-nm-msg').textContent = `Aconteceu há ${st.daysAgo} ${st.daysAgo === 1 ? 'dia' : 'dias'} • Toque para registrar na História`;
+          $('home-nm-date').textContent = fmtDateNice(nm.date, nm.time);
+          $('home-nm-loc').textContent = nm.location || '';
+          $('home-nm-note').textContent = nm.note || '';
+          $('home-nm-updated').textContent = nm.updatedBy ? `Atualizado por ${userLabel(nm.updatedBy)}` : '';
+        } else {
+          const diff = st.diff;
+          $('cd-d').textContent = Math.floor(diff / 86400000);
+          $('cd-h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+          $('cd-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+          $('cd-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+          $('home-nm-title').textContent = nm.title || 'Nosso próximo encontro';
+          $('home-nm-timer').classList.remove('hidden');
+          $('home-nm-msg').classList.add('hidden');
+          $('home-nm-date').textContent = fmtDateNice(nm.date, nm.time);
+          $('home-nm-loc').textContent = nm.location || '';
+          $('home-nm-note').textContent = nm.note || '';
+          $('home-nm-updated').textContent = nm.updatedBy ? `Atualizado por ${userLabel(nm.updatedBy)}` : '';
+        }
+
+        if ($('next-meeting-page').classList.contains('open')) updateNMPreview();
+      }
+
+      function updateNMPreview() {
+        const draft = {
+          title: $('nm-in-title').value.trim(),
+          date: $('nm-in-date').value,
+          time: $('nm-in-time').value,
+          location: $('nm-in-loc').value.trim(),
+          note: $('nm-in-note').value.trim()
+        };
+        const st = meetingStatus(draft);
+        $('nm-prev-title').textContent = draft.title || 'Nosso próximo encontro';
+        $('nm-prev-loc').textContent = draft.location ? `📍 ${draft.location}` : '';
+
+        if (st.mode === 'empty') {
+          $('nm-prev-kicker').textContent = 'Sem data definida';
+          $('nm-prev-date').textContent = 'Escolha uma data abaixo para começar a contagem';
+          $('nm-prev-timer').classList.add('hidden');
+          $('nm-prev-msg').classList.add('hidden');
+          $('btn-nm-history').classList.add('hidden');
+        } else if (st.mode === 'today') {
+          $('nm-prev-kicker').textContent = 'Chegou o dia';
+          $('nm-prev-date').textContent = fmtDateNice(draft.date, draft.time);
+          $('nm-prev-timer').classList.add('hidden');
+          $('nm-prev-msg').classList.remove('hidden');
+          $('nm-prev-msg').textContent = 'É hoje! 💕';
+          $('btn-nm-history').classList.add('hidden');
+        } else if (st.mode === 'past') {
+          $('nm-prev-kicker').textContent = 'Encontro passado';
+          $('nm-prev-date').textContent = fmtDateNice(draft.date, draft.time);
+          $('nm-prev-timer').classList.add('hidden');
+          $('nm-prev-msg').classList.remove('hidden');
+          $('nm-prev-msg').textContent = `Aconteceu há ${st.daysAgo} ${st.daysAgo === 1 ? 'dia' : 'dias'}.`;
+          $('btn-nm-history').classList.remove('hidden');
+        } else {
+          const diff = st.diff;
+          $('nm-d').textContent = Math.floor(diff / 86400000);
+          $('nm-h').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+          $('nm-m').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+          $('nm-s').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+          $('nm-prev-kicker').textContent = st.isToday ? 'É hoje mais tarde' : 'Contagem regressiva';
+          $('nm-prev-date').textContent = fmtDateNice(draft.date, draft.time);
+          $('nm-prev-timer').classList.remove('hidden');
+          $('nm-prev-msg').classList.add('hidden');
+          $('btn-nm-history').classList.add('hidden');
+        }
+      }
+
+      function renderHome() {
+        const me = localUser || 'gustavo';
+        const pg = state.presence.gustavo;
+        const pr = state.presence.renato;
+        $('p-gustavo-emoji').textContent = pg.emoji;
+        $('p-gustavo-mood').textContent = pg.mood;
+        $('p-renato-emoji').textContent = pr.emoji;
+        $('p-renato-mood').textContent = pr.mood;
+        $('p-card-gustavo').classList.toggle('is-me', me === 'gustavo');
+        $('p-card-renato').classList.toggle('is-me', me === 'renato');
+        $('lbl-ping-count').textContent = `${(pg.pingCount || 0) + (pr.pingCount || 0)} ♥`;
+        const latest = (pg.updatedAt || 0) >= (pr.updatedAt || 0) ? pg.lastPingText : pr.lastPingText;
+        $('lbl-last-ping').textContent = latest || pg.lastPingText || pr.lastPingText || '';
+
+        const myMood = state.presence[me].mood;
+        $('mood-chips').innerHTML = MOODS.map((m) =>
+          `<button class="chip ${m.label === myMood ? 'active' : ''}" data-mood="${escapeHtml(m.label)}" data-emoji="${m.emoji}" type="button">${m.emoji} ${escapeHtml(m.label)}</button>`
+        ).join('');
+
+        if (!state.notes.length) {
+          $('notes-list').innerHTML = `<p style="font-size:12.5px; color:var(--dim); text-align:center; padding:8px;">Nenhum recadinho ainda.</p>`;
+        } else {
+          $('notes-list').innerHTML = state.notes.map((n) => `
+            <div class="note-item ${n.author === me ? 'is-me' : ''}">
+              <div class="between mb-1" style="font-size:11px; color:var(--dim);">
+                <strong style="color:var(--accent-2);">${userLabel(n.author)}</strong>
+                <div class="row gap-2">
+                  <span>${escapeHtml(n.time || '')}</span>
+                  <button class="btn-danger" data-del-note="${escapeHtml(n.id)}" type="button" aria-label="Excluir recado" style="min-height:32px; padding:2px 9px; font-size:12px;">×</button>
+                </div>
+              </div>
+              <div>${escapeHtml(n.text)}</div>
+            </div>
+          `).join('');
+        }
+        updateTimers();
+      }
+
+      function renderTimeline() {
+        const list = $('timeline-list');
+        if (!state.timeline.length) {
+          list.innerHTML = `<div class="glass text-center" style="padding:18px; color:var(--muted); font-size:13px;">Nenhum momento ainda.</div>`;
+          return;
+        }
+        list.innerHTML = state.timeline.map((m) => `
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="glass" style="padding:13px 14px;">
+              <div class="between mb-1 gap-2 wrap">
+                <span style="font-size:11px; font-weight:700; color:var(--accent-2);">${escapeHtml(m.emoji || '✨')} ${escapeHtml(m.date)} ${m.category ? `• ${escapeHtml(m.category)}` : ''}</span>
+                <span style="font-size:10px; color:var(--dim);">por ${userLabel(m.author)}</span>
+              </div>
+              <h3 class="serif" style="font-size:17px;">${escapeHtml(m.title)}</h3>
+              <p style="font-size:12.5px; color:var(--muted); margin-top:4px; line-height:1.45;">${escapeHtml(m.description)}</p>
+              <div class="row gap-2 mt-2" style="justify-content:flex-end;">
+                <button class="btn-ghost" data-edit-tl="${escapeHtml(m.id)}" type="button" style="min-height:36px; padding:4px 12px; font-size:11px;">Editar</button>
+                <button class="btn-danger" data-del-tl="${escapeHtml(m.id)}" type="button" style="min-height:36px; padding:4px 12px; font-size:11px;">Excluir</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderGallery() {
+        const box = $('gallery-list');
+        if (!state.gallery.length) {
+          box.innerHTML = `<div class="glass text-center" style="padding:22px; color:var(--muted); font-size:13px;">Nenhuma foto ainda. Toque em "+ Adicionar foto" para começar nosso álbum!</div>`;
+          return;
+        }
+        box.innerHTML = `<div class="grid-2">${state.gallery.map((p, idx) => `
+          <div class="polaroid" data-ph-idx="${idx}" role="button" tabindex="0">
+            <div class="polaroid-frame"><img src="${p.dataUrl}" alt="${escapeHtml(p.caption)}" /></div>
+            <p class="serif" style="font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(p.caption)}</p>
+            <p style="font-size:9.5px; color:var(--dim);">${escapeHtml(p.date)}</p>
+          </div>
+        `).join('')}</div>`;
+      }
+
+      function renderLetters() {
+        const me = localUser || 'gustavo';
+        const isL = activeLV === 'letters';
+        $('seg-letters').classList.toggle('active', isL);
+        $('seg-vouchers').classList.toggle('active', !isL);
+        $('letters-list').classList.toggle('hidden', !isL);
+        $('vouchers-list').classList.toggle('hidden', isL);
+        $('btn-new-lv').textContent = isL ? '+ Escrever carta' : '+ Criar vale';
+
+        const unread = state.letters.filter((l) => !(l.readBy || []).includes(me)).length;
+        $('nav-letters-dot').classList.toggle('hidden', unread === 0);
+
+        $('letters-list').innerHTML = state.letters.map((l) => {
+          const isNew = !(l.readBy || []).includes(me);
+          return `
+            <div class="glass envelope" data-lt="${escapeHtml(l.id)}" role="button" tabindex="0">
+              <div class="seal">${isNew ? '✉️' : '♡'}</div>
+              <div style="min-width:0; flex:1;">
+                <div class="between gap-2">
+                  <span style="font-size:10.5px; color:var(--accent-2);">${escapeHtml(l.date)} • ${userLabel(l.author)}</span>
+                  ${isNew ? '<span class="new-pill">Nova</span>' : ''}
+                </div>
+                <h3 class="serif" style="font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(l.title)}</h3>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        $('vouchers-list').innerHTML = state.vouchers.map((v) => `
+          <div class="glass voucher ${v.redeemed ? 'redeemed' : ''}">
+            <div class="between mb-1">
+              <span class="kicker" style="color:var(--accent-2);">${escapeHtml(v.icon || '🎟️')} Vale</span>
+              ${v.redeemed ? `<span class="stamp">Resgatado por ${userLabel(v.redeemedBy)}</span>` : '<span style="font-size:10px;color:var(--dim);">Disponível</span>'}
+            </div>
+            <h3 class="serif" style="font-size:18px;">${escapeHtml(v.title)}</h3>
+            ${v.redeemedAt ? `<p style="font-size:10.5px;color:var(--dim);margin-top:2px;">Em ${escapeHtml(v.redeemedAt)}</p>` : ''}
+            <div class="between mt-3" style="padding-top:10px; border-top:1px solid var(--border);">
+              <button class="${v.redeemed ? 'btn-ghost' : 'btn-primary'}" data-v-tog="${escapeHtml(v.id)}" type="button">${v.redeemed ? 'Desfazer' : 'Resgatar'}</button>
+              <button class="btn-danger" data-v-del="${escapeHtml(v.id)}" type="button">Excluir</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderSettings() {
+        const me = localUser || 'gustavo';
+        $('set-user-gustavo').classList.toggle('active-opt', me === 'gustavo');
+        $('set-user-renato').classList.toggle('active-opt', me === 'renato');
+        $('in-room-code').value = state.roomCode || '';
+        $('in-fb-config').value = lsGet(CUSTOM_FB_KEY, '');
+        applyNavMode(navMode);
+        applyTheme(state.theme);
+      }
+
+      function renderAll() {
+        applyTheme(state.theme);
+        renderHome();
+        renderTimeline();
+        renderGallery();
+        renderLetters();
+        renderSettings();
+      }
+
+      // ==================== PRÓXIMO ENCONTRO ====================
+      function openNMPage() {
+        const nm = state.nextMeeting || {};
+        $('nm-in-title').value = nm.title || '';
+        $('nm-in-date').value = nm.date || '';
+        $('nm-in-time').value = nm.time || '';
+        $('nm-in-loc').value = nm.location || '';
+        $('nm-in-note').value = nm.note || '';
+        syncCityChips();
+        if (!$('next-meeting-page').classList.contains('open')) {
+          $('next-meeting-page').classList.add('open');
+          pushHistory('next-meeting');
+        }
+        updateNMPreview();
+      }
+      function closeNMPageUI() {
+        $('next-meeting-page').classList.remove('open');
+      }
+      function syncCityChips() {
+        const val = $('nm-in-loc').value.trim();
+        document.querySelectorAll('.nm-city-chip').forEach((c) => {
+          c.classList.toggle('active', c.getAttribute('data-city') === val);
+        });
+      }
+
+      // ==================== COMPRESSÃO DE IMAGEM ====================
+      function compressImage(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = reject;
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onerror = reject;
+            img.onload = () => {
+              const maxW = 900;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxW) {
+                h = Math.round((h * maxW) / w);
+                w = maxW;
+              }
+              const cv = document.createElement('canvas');
+              cv.width = w;
+              cv.height = h;
+              cv.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(cv.toDataURL('image/jpeg', 0.72));
+            };
+            img.src = e.target.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // ==================== MODAIS DE CONTEÚDO ====================
+      function openNewNoteModal() {
+        openModal('Novo recadinho', `
+          <div class="col gap-3">
+            <textarea id="m-note-text" class="field-input" placeholder="Escreva um recadinho com carinho..." maxlength="240"></textarea>
+            <div class="row gap-2" style="justify-content:flex-end;">
+              <button id="m-note-cancel" class="btn-ghost" type="button">Cancelar</button>
+              <button id="m-note-save" class="btn-primary" type="button">Publicar</button>
+            </div>
+          </div>
+        `);
+        $('m-note-cancel').addEventListener('click', closeModal);
+        $('m-note-save').addEventListener('click', () => {
+          const text = $('m-note-text').value.trim();
+          if (!text) return toast('Escreva um recadinho primeiro.');
+          const now = new Date();
+          state.notes.unshift({
+            id: uid('nt'),
+            text,
+            author: localUser || 'gustavo',
+            time: now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })
+          });
+          saveAndSync(); renderHome(); closeModalUI(); toast('Recadinho publicado! 💕');
+        });
+      }
+
+      function openMilestoneModal(editId) {
+        const m = editId ? state.timeline.find((x) => x.id === editId) : null;
+        openModal(m ? 'Editar momento' : 'Adicionar momento', `
+          <div class="col gap-2">
+            <input id="tl-title" class="field-input" placeholder="Título do momento" value="${escapeHtml(m?.title || '')}" />
+            <div class="grid-2">
+              <input id="tl-date" class="field-input" placeholder="Data (ex.: 07/08/2026)" value="${escapeHtml(m?.date || '')}" />
+              <input id="tl-cat" class="field-input" placeholder="Categoria (ex.: Viagem)" value="${escapeHtml(m?.category || 'Memória')}" />
+            </div>
+            <input id="tl-emoji" class="field-input" placeholder="Emoji" value="${escapeHtml(m?.emoji || '💕')}" maxlength="4" />
+            <textarea id="tl-desc" class="field-input" placeholder="Conte esse momento...">${escapeHtml(m?.description || '')}</textarea>
+          </div>
+          <div class="row gap-2 mt-3" style="justify-content:flex-end;">
+            <button id="tl-cancel" class="btn-ghost" type="button">Cancelar</button>
+            <button id="tl-save" class="btn-primary" type="button">Salvar</button>
+          </div>
+        `);
+        $('tl-cancel').addEventListener('click', closeModal);
+        $('tl-save').addEventListener('click', () => {
+          const title = $('tl-title').value.trim();
+          if (!title) return toast('Informe um título.');
+          if (m) {
+            m.title = title;
+            m.date = $('tl-date').value.trim() || 'Sem data';
+            m.category = $('tl-cat').value.trim() || 'Memória';
+            m.emoji = $('tl-emoji').value.trim() || '✨';
+            m.description = $('tl-desc').value.trim();
+          } else {
+            state.timeline.push({
+              id: uid('tl'),
+              title,
+              date: $('tl-date').value.trim() || 'Sem data',
+              category: $('tl-cat').value.trim() || 'Memória',
+              emoji: $('tl-emoji').value.trim() || '✨',
+              description: $('tl-desc').value.trim(),
+              author: localUser || 'gustavo',
+              createdAt: Date.now()
+            });
+          }
+          saveAndSync(); renderTimeline(); closeModalUI(); toast('Momento salvo!');
+        });
+      }
+
+      // ==================== ESTRELAS ====================
+      function initStars() {
+        const cv = $('stars-canvas');
+        const ctx = cv.getContext('2d');
+        if (!ctx) return;
+        let stars = [];
+        function resize() {
+          cv.width = window.innerWidth;
+          cv.height = window.innerHeight;
+          const count = Math.min(72, Math.floor((cv.width * cv.height) / 14000));
+          stars = Array.from({ length: count }, () => ({
+            x: Math.random() * cv.width,
+            y: Math.random() * cv.height,
+            r: Math.random() * 1.4 + 0.35,
+            a: Math.random() * 0.45 + 0.15,
+            s: Math.random() * 0.014 + 0.004,
+            p: Math.random() * Math.PI * 2
+          }));
+        }
+        function loop() {
+          ctx.clearRect(0, 0, cv.width, cv.height);
+          const rgb = getComputedStyle(document.documentElement).getPropertyValue('--star-rgb').trim() || '245, 216, 219';
+          for (const st of stars) {
+            st.p += st.s;
+            const alpha = Math.max(0.06, st.a + Math.sin(st.p) * 0.22);
+            ctx.beginPath();
+            ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${rgb}, ${alpha})`;
+            ctx.fill();
+          }
+          requestAnimationFrame(loop);
+        }
+        window.addEventListener('resize', resize);
+        resize();
+        loop();
+      }
+
+      // ==================== EVENTOS ====================
+      function bindEvents() {
+        // Rolar suavemente o campo em foco para não ficar atrás do teclado ou da barra de 3 botões
+        document.addEventListener('focusin', (e) => {
+          const el = e.target;
+          if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) {
+            setTimeout(() => {
+              try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch {}
+            }, 260);
+          }
+        });
+
+        // Teclado bloqueio
+        $('keypad').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-key]');
+          if (btn) pushDigit(btn.getAttribute('data-key'));
+        });
+        $('key-clear').addEventListener('click', () => { if (!pinBusy) { pinBuffer = ''; renderPinDots(); } });
+        $('key-back').addEventListener('click', () => { if (!pinBusy) { pinBuffer = pinBuffer.slice(0, -1); renderPinDots(); } });
+        window.addEventListener('keydown', (e) => {
+          const locked = !$('lock-screen').classList.contains('hidden') && !$('lock-screen').classList.contains('unlocked');
+          if (!locked) return;
+          if (/^[0-9]$/.test(e.key)) { e.preventDefault(); pushDigit(e.key); }
+          else if (e.key === 'Backspace') { e.preventDefault(); if (!pinBusy) { pinBuffer = pinBuffer.slice(0, -1); renderPinDots(); } }
+          else if (e.key === 'Escape') { e.preventDefault(); if (!pinBusy) { pinBuffer = ''; renderPinDots(); } }
+        });
+
+        // Atalhos do cabeçalho
+        $('btn-header-settings').addEventListener('click', () => switchTab('tab-settings', false));
+        const doLock = () => {
+          try { sessionStorage.removeItem(SESSION_UNLOCK_KEY); } catch {}
+          showLock();
+        };
+        $('btn-header-lock').addEventListener('click', doLock);
+        $('btn-settings-lock').addEventListener('click', doLock);
+
+        // Backdrop modal
+        $('modal-backdrop').addEventListener('click', (e) => { if (e.target === $('modal-backdrop')) closeModal(); });
+
+        // Navegação inferior
+        document.querySelectorAll('.nav-btn').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab'), false));
+        });
+
+        // Humor e pings
+        $('mood-chips').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-mood]');
+          if (!btn) return;
+          const me = localUser || 'gustavo';
+          state.presence[me].mood = btn.getAttribute('data-mood');
+          state.presence[me].emoji = btn.getAttribute('data-emoji');
+          state.presence[me].updatedAt = Date.now();
+          saveAndSync(); renderHome();
+        });
+
+        function sendPing(label, el) {
+          const me = localUser || 'gustavo';
+          const p = state.presence[me];
+          p.pingCount = (p.pingCount || 0) + 1;
+          p.lastPingText = `${userLabel(me)}: ${label} 💕`;
+          p.updatedAt = Date.now();
+          const r = el.getBoundingClientRect();
+          burstHearts(r.left + r.width / 2, r.top, 10);
+          saveAndSync(); renderHome(); toast(label);
+        }
+        $('btn-ping-kiss').addEventListener('click', (e) => sendPing('Mandei um beijo', e.currentTarget));
+        $('btn-ping-miss').addEventListener('click', (e) => sendPing('Com saudade', e.currentTarget));
+
+        // Recadinhos
+        $('btn-open-new-note').addEventListener('click', openNewNoteModal);
+        $('notes-list').addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-del-note]');
+          if (!btn) return;
+          const id = btn.getAttribute('data-del-note');
+          state.notes = state.notes.filter((n) => n.id !== id);
+          saveAndSync(); renderHome();
+        });
+
+        // Próximo Encontro
+        $('home-nm-card').addEventListener('click', openNMPage);
+        $('btn-home-nm-edit').addEventListener('click', (e) => { e.stopPropagation(); openNMPage(); });
+        $('btn-set-nm').addEventListener('click', openNMPage);
+        $('btn-nm-back').addEventListener('click', closeNMPageUI);
+        $('btn-nm-clear-time').addEventListener('click', () => { $('nm-in-time').value = ''; updateNMPreview(); });
+
+        ['nm-in-title', 'nm-in-date', 'nm-in-time', 'nm-in-loc', 'nm-in-note'].forEach((id) => {
+          $(id).addEventListener('input', () => { if (id === 'nm-in-loc') syncCityChips(); updateNMPreview(); });
+          $(id).addEventListener('change', updateNMPreview);
+        });
+        document.querySelectorAll('.nm-city-chip').forEach((ch) => {
+          ch.addEventListener('click', () => {
+            $('nm-in-loc').value = ch.getAttribute('data-city');
+            syncCityChips(); updateNMPreview();
+          });
+        });
+
+        $('btn-nm-save').addEventListener('click', () => {
+          const date = $('nm-in-date').value;
+          if (!date) return toast('Escolha uma data para o encontro.');
+          state.nextMeeting = {
+            title: $('nm-in-title').value.trim() || 'Nosso próximo encontro',
+            date,
+            time: $('nm-in-time').value || '',
+            location: $('nm-in-loc').value.trim(),
+            note: $('nm-in-note').value.trim(),
+            updatedBy: localUser || 'gustavo',
+            updatedAt: Date.now()
+          };
+          saveAndSync(); updateTimers();
+          burstHearts(window.innerWidth / 2, window.innerHeight * 0.35, 10);
+          toast(isCloud ? 'Salvo e sincronizado! 💕' : 'Próximo encontro atualizado! 💕');
+        });
+
+        $('btn-nm-clear').addEventListener('click', () => {
+          confirmBox('Limpar data', 'Deseja remover a data atual do próximo encontro?', 'Limpar', () => {
+            state.nextMeeting = { title: '', date: '', time: '', location: '', note: '', updatedBy: localUser || 'gustavo', updatedAt: Date.now() };
+            saveAndSync();
+            $('nm-in-title').value = ''; $('nm-in-date').value = ''; $('nm-in-time').value = ''; $('nm-in-loc').value = ''; $('nm-in-note').value = '';
+            syncCityChips(); updateTimers(); toast('Data removida.');
+          });
+        });
+
+        $('btn-nm-history').addEventListener('click', () => {
+          const date = $('nm-in-date').value;
+          if (!date) return;
+          state.timeline.push({
+            id: uid('tl'),
+            emoji: '💕',
+            category: 'Encontro',
+            date: fmtDateNice(date, ''),
+            title: $('nm-in-title').value.trim() || 'Nosso encontro',
+            description: $('nm-in-note').value.trim() || ($('nm-in-loc').value.trim() ? `Encontro em ${$('nm-in-loc').value.trim()}.` : 'Mais um momento especial juntos.'),
+            author: localUser || 'gustavo',
+            createdAt: Date.now()
+          });
+          saveAndSync(); renderTimeline(); toast('Registrado na História! ✨');
+        });
+
+        // História
+        $('btn-new-milestone').addEventListener('click', () => openMilestoneModal(null));
+        $('timeline-list').addEventListener('click', (e) => {
+          const ed = e.target.closest('[data-edit-tl]');
+          if (ed) return openMilestoneModal(ed.getAttribute('data-edit-tl'));
+          const dl = e.target.closest('[data-del-tl]');
+          if (dl) {
+            const id = dl.getAttribute('data-del-tl');
+            confirmBox('Excluir momento', 'Remover este momento da linha do tempo?', 'Excluir', () => {
+              state.timeline = state.timeline.filter((x) => x.id !== id);
+              saveAndSync(); renderTimeline();
+            });
+          }
+        });
+
+        // Galeria & Lightbox
+        $('in-photo-file').addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (!file) return;
+          try {
+            const dataUrl = await compressImage(file);
+            openModal('Adicionar foto', `
+              <div style="border-radius:12px;overflow:hidden;margin-bottom:10px;background:#000;">
+                <img src="${dataUrl}" style="width:100%;max-height:40vh;object-fit:contain;display:block;" />
+              </div>
+              <input id="ph-cap" class="field-input mb-3" placeholder="Legenda da foto..." value="${escapeHtml(file.name.replace(/\.[^.]+$/, ''))}" />
+              <div class="row gap-2" style="justify-content:flex-end;">
+                <button id="ph-cancel" class="btn-ghost" type="button">Cancelar</button>
+                <button id="ph-save" class="btn-primary" type="button">Salvar</button>
+              </div>
+            `);
+            $('ph-cancel').addEventListener('click', closeModal);
+            $('ph-save').addEventListener('click', () => {
+              state.gallery.unshift({
+                id: uid('ph'),
+                dataUrl,
+                caption: $('ph-cap').value.trim() || 'Nossa memória',
+                date: new Date().toLocaleDateString('pt-BR')
+              });
+              saveAndSync(); renderGallery(); closeModalUI(); toast('Foto adicionada!');
+            });
+          } catch {
+            toast('Não foi possível processar esta imagem.');
+          }
+        });
+
+        $('gallery-list').addEventListener('click', (e) => {
+          const card = e.target.closest('[data-ph-idx]');
+          if (card) openLightbox(Number(card.getAttribute('data-ph-idx')));
+        });
+        $('lb-btn-close').addEventListener('click', closeLightboxUI);
+        $('lb-btn-prev').addEventListener('click', () => {
+          if (!state.gallery.length) return;
+          lbIndex = (lbIndex - 1 + state.gallery.length) % state.gallery.length;
+          renderLightbox();
+        });
+        $('lb-btn-next').addEventListener('click', () => {
+          if (!state.gallery.length) return;
+          lbIndex = (lbIndex + 1) % state.gallery.length;
+          renderLightbox();
+        });
+        $('lb-btn-del').addEventListener('click', () => {
+          const p = state.gallery[lbIndex];
+          if (!p) return;
+          confirmBox('Excluir foto', 'Remover esta foto da galeria?', 'Excluir', () => {
+            state.gallery = state.gallery.filter((x) => x.id !== p.id);
+            saveAndSync(); renderGallery();
+            if (!state.gallery.length) closeLightboxUI();
+            else { lbIndex = Math.min(lbIndex, state.gallery.length - 1); renderLightbox(); }
+          });
+        });
+
+        // Cartas & Vales
+        $('seg-letters').addEventListener('click', () => { activeLV = 'letters'; renderLetters(); });
+        $('seg-vouchers').addEventListener('click', () => { activeLV = 'vouchers'; renderLetters(); });
+        $('btn-new-lv').addEventListener('click', () => {
+          if (activeLV === 'letters') {
+            openModal('Escrever carta', `
+              <div class="col gap-2">
+                <input id="nl-t" class="field-input" placeholder="Título da carta" />
+                <textarea id="nl-b" class="field-input" style="min-height:130px;" placeholder="Escreva com carinho..."></textarea>
+              </div>
+              <div class="row gap-2 mt-3" style="justify-content:flex-end;">
+                <button id="nl-c" class="btn-ghost" type="button">Cancelar</button>
+                <button id="nl-s" class="btn-primary" type="button">Enviar</button>
+              </div>
+            `);
+            $('nl-c').addEventListener('click', closeModal);
+            $('nl-s').addEventListener('click', () => {
+              const title = $('nl-t').value.trim();
+              const body = $('nl-b').value.trim();
+              if (!title || !body) return toast('Preencha título e texto.');
+              const me = localUser || 'gustavo';
+              state.letters.unshift({ id: uid('lt'), title, body, date: new Date().toLocaleDateString('pt-BR'), author: me, readBy: [me], createdAt: Date.now() });
+              saveAndSync(); renderLetters(); closeModalUI(); toast('Carta enviada!');
+            });
+          } else {
+            openModal('Criar vale', `
+              <div class="col gap-2">
+                <input id="nv-t" class="field-input" placeholder="Ex.: Vale café na cama" />
+                <input id="nv-i" class="field-input" placeholder="Emoji" value="🎁" maxlength="4" />
+              </div>
+              <div class="row gap-2 mt-3" style="justify-content:flex-end;">
+                <button id="nv-c" class="btn-ghost" type="button">Cancelar</button>
+                <button id="nv-s" class="btn-primary" type="button">Criar</button>
+              </div>
+            `);
+            $('nv-c').addEventListener('click', closeModal);
+            $('nv-s').addEventListener('click', () => {
+              const title = $('nv-t').value.trim();
+              if (!title) return toast('Informe o título.');
+              state.vouchers.push({ id: uid('vc'), title, icon: $('nv-i').value.trim() || '🎟️', redeemed: false, redeemedBy: '', redeemedAt: '' });
+              saveAndSync(); renderLetters(); closeModalUI(); toast('Vale criado!');
+            });
+          }
+        });
+
+        $('letters-list').addEventListener('click', (e) => {
+          const el = e.target.closest('[data-lt]');
+          if (!el) return;
+          const l = state.letters.find((x) => x.id === el.getAttribute('data-lt'));
+          if (!l) return;
+          const me = localUser || 'gustavo';
+          if (!Array.isArray(l.readBy)) l.readBy = [];
+          if (!l.readBy.includes(me)) { l.readBy.push(me); saveAndSync(); renderLetters(); }
+          openModal(escapeHtml(l.title), `
+            <div class="letter-paper mb-3">
+              <p style="font-size:11px; color:var(--accent-2); margin-bottom:8px;">${escapeHtml(l.date)} • De ${userLabel(l.author)}</p>
+              <div class="serif" style="font-style:italic; font-size:15px; line-height:1.65; white-space:pre-line;">${escapeHtml(l.body)}</div>
+            </div>
+            <div class="between">
+              <button id="lt-del" class="btn-danger" type="button">Excluir</button>
+              <button id="lt-close" class="btn-primary" type="button">Fechar</button>
+            </div>
+          `);
+          $('lt-close').addEventListener('click', closeModal);
+          $('lt-del').addEventListener('click', () => confirmBox('Excluir carta', 'Remover esta carta?', 'Excluir', () => {
+            state.letters = state.letters.filter((x) => x.id !== l.id);
+            saveAndSync(); renderLetters();
+          }));
+        });
+
+        $('vouchers-list').addEventListener('click', (e) => {
+          const tog = e.target.closest('[data-v-tog]');
+          if (tog) {
+            const v = state.vouchers.find((x) => x.id === tog.getAttribute('data-v-tog'));
+            if (!v) return;
+            v.redeemed = !v.redeemed;
+            v.redeemedBy = v.redeemed ? (localUser || 'gustavo') : '';
+            v.redeemedAt = v.redeemed ? new Date().toLocaleDateString('pt-BR') : '';
+            if (v.redeemed) burstHearts(window.innerWidth / 2, window.innerHeight * 0.5, 10);
+            saveAndSync(); renderLetters(); toast(v.redeemed ? 'Vale resgatado! 💕' : 'Vale disponível novamente.');
+            return;
+          }
+          const del = e.target.closest('[data-v-del]');
+          if (del) {
+            const id = del.getAttribute('data-v-del');
+            confirmBox('Excluir vale', 'Remover este vale?', 'Excluir', () => {
+              state.vouchers = state.vouchers.filter((x) => x.id !== id);
+              saveAndSync(); renderLetters();
+            });
+          }
+        });
+
+        // Ajustes
+        $('set-user-gustavo').addEventListener('click', () => setLocalUser('gustavo'));
+        $('set-user-renato').addEventListener('click', () => setLocalUser('renato'));
+
+        document.querySelectorAll('.nav-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            applyNavMode(btn.getAttribute('data-nav-pick'));
+            toast('Espaço da barra inferior atualizado!');
+          });
+        });
+
+        document.querySelectorAll('.theme-card').forEach((c) => {
+          c.addEventListener('click', () => {
+            applyTheme(c.getAttribute('data-theme-pick'));
+            saveLocal();
+            toast('Tema atualizado!');
+          });
+        });
+
+        $('btn-join-room').addEventListener('click', () => {
+          const code = $('in-room-code').value.trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
+          if (!code) return toast('Digite um código válido.');
+          state.roomCode = code;
+          saveLocal();
+          if (isCloud) subscribeRoom();
+          toast(`Sala atualizada: ${code}`);
+        });
+
+        $('btn-copy-room').addEventListener('click', () => {
+          const ta = document.createElement('textarea');
+          ta.value = state.roomCode;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); toast('Código copiado!'); } catch { toast('Não foi possível copiar.'); }
+          ta.remove();
+        });
+
+        $('btn-save-fb').addEventListener('click', () => {
+          $('fb-err-msg').textContent = '';
+          try {
+            const raw = $('in-fb-config').value.trim();
+            const parsed = JSON.parse(raw);
+            if (!validateFbConfig(parsed)) {
+              $('fb-err-msg').textContent = 'JSON inválido: informe apiKey, authDomain e projectId.';
+              return;
+            }
+            lsSet(CUSTOM_FB_KEY, JSON.stringify(parsed));
+            toast('Configuração salva! Conectando...');
+            initFirebase();
+          } catch {
+            $('fb-err-msg').textContent = 'JSON inválido. Confira aspas duplas e vírgulas.';
+          }
+        });
+
+        $('btn-reset-fb').addEventListener('click', () => {
+          lsDel(CUSTOM_FB_KEY);
+          $('in-fb-config').value = '';
+          $('fb-err-msg').textContent = '';
+          if (fbUnsub) { try { fbUnsub(); } catch {} fbUnsub = null; }
+          isCloud = false;
+          setSyncUI('local', 'Modo Local');
+          toast('Voltamos para o Modo Local.');
+        });
+
+        $('btn-export').addEventListener('click', () => {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'gustavo-e-renato-backup.json';
+          a.click();
+          URL.revokeObjectURL(url);
+          toast('Backup exportado!');
+        });
+
+        $('in-import').addEventListener('change', (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          const r = new FileReader();
+          r.onload = (ev) => {
+            try {
+              const p = JSON.parse(ev.target.result);
+              state = { ...defaultState(), ...p };
+              saveAndSync(); renderAll(); toast('Backup importado!');
+            } catch {
+              toast('Arquivo JSON inválido.');
+            }
+          };
+          r.readAsText(f);
+          e.target.value = '';
+        });
+
+        $('btn-reset-all').addEventListener('click', () => {
+          confirmBox('Limpar dados locais', 'Isso vai restaurar os dados iniciais do app neste aparelho.', 'Limpar', () => {
+            state = defaultState();
+            saveAndSync(); renderAll(); toast('Dados locais restaurados.');
+          });
+        });
+      }
+
+      // ==================== BOOT ====================
+      function boot() {
+        applyNavMode(navMode);
+        bindEvents();
+        renderAll();
+        initStars();
+        setInterval(updateTimers, 1000);
+
+        let unlocked = false;
+        try { unlocked = sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1'; } catch {}
+        if (unlocked) {
+          $('lock-screen').classList.add('hidden', 'unlocked');
+          if (!localUser) openIdentityModal();
+        } else {
+          showLock();
+        }
+
+        initFirebase();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
